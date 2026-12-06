@@ -23,14 +23,14 @@ RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/
 RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/2.0.0-p648-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
 RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/1.9.3-p551-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
 RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/1.8.7-p375-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
-RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-10.1.3.0-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
-RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-10.0.8.0-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
-RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-9.4.16.0-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
+RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-10.1.3.1-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
+RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-10.0.8.1-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
+RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-9.4.16.1-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
 RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-9.3.15.0-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
 RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-9.2.21.0-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
 RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-9.1.17.0-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
 RUN if [[ $TARGETARCH = amd64 ]]; then curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/jruby-9.0.5.0-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"; fi
-RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/truffleruby-40.0.0-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
+RUN curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/truffleruby-40.1.1-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions"
 
 RUN eval "$($HOME/.rbenv/bin/rbenv init - --no-rehash bash)" \
     && rbenv global "4.0.10" \
