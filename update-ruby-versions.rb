@@ -152,5 +152,5 @@ end
 
 updater = Updater.new
 updated = updater.update_versions('ruby-matrix.yml', /\A(\s+\{\s*version:\s*")(.+?)(".+)\z/m)
-updated |= updater.update_versions('multi-ruby/.devcontainer/Dockerfile', /\A(RUN\s+curl\s.+\/ruby-builds\/)(.+?)(-\$RUBY_OS-\$TARGETARCH\.tar\.xz".+)\z/m, /\A(.+\s+rbenv\s+global\s+")(.+?)(".+)\z/m)
+updated |= updater.update_versions('multi-ruby/.devcontainer/Dockerfile', /\A(RUN\s.+curl\s.+\/ruby-builds\/)(.+?)(-\$RUBY_OS-\$TARGETARCH\.tar\.xz".+)\z/m, /\A(.+\s+rbenv\s+global\s+")(.+?)(".+)\z/m)
 puts updated.sort.join(', ') if updated.any?
