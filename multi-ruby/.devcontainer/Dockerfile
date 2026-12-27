@@ -6,7 +6,7 @@ ARG TARGETARCH
 ARG REPOSITORY=philr/devcontainers
 ARG RUBY_OS=ubuntu-24.04
 
-RUN mtime=$(stat -c %y "$HOME/.rbenv/versions") && curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/4.1.0-preview2-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions" && touch -d "$mtime" "$HOME/.rbenv/versions"
+RUN mtime=$(stat -c %y "$HOME/.rbenv/versions") && curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/4.1.0-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions" && touch -d "$mtime" "$HOME/.rbenv/versions"
 RUN mtime=$(stat -c %y "$HOME/.rbenv/versions") && curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/4.0.10-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions" && touch -d "$mtime" "$HOME/.rbenv/versions"
 RUN mtime=$(stat -c %y "$HOME/.rbenv/versions") && curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/3.4.13-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions" && touch -d "$mtime" "$HOME/.rbenv/versions"
 RUN mtime=$(stat -c %y "$HOME/.rbenv/versions") && curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/3.3.14-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions" && touch -d "$mtime" "$HOME/.rbenv/versions"
@@ -33,5 +33,5 @@ RUN if [[ $TARGETARCH = amd64 ]]; then mtime=$(stat -c %y "$HOME/.rbenv/versions
 RUN mtime=$(stat -c %y "$HOME/.rbenv/versions") && curl --location --retry 5 "https://github.com/$REPOSITORY/releases/download/ruby-builds/truffleruby-40.1.1-$RUBY_OS-$TARGETARCH.tar.xz" | tar xJ -C "$HOME/.rbenv/versions" && touch -d "$mtime" "$HOME/.rbenv/versions"
 
 RUN eval "$($HOME/.rbenv/bin/rbenv init - --no-rehash bash)" \
-    && rbenv global "4.0.10" \
+    && rbenv global "4.1.0" \
     && rbenv rehash
